@@ -7,7 +7,7 @@
 </div>
 
 
-CDesk is an integrated multi-omics analysis sand-box designed for processing data from various sequencing-based assays, including RNA-seq, scRNA-seq, ATAC-seq, CUT&Tag, ChIP-seq, and Hi-C. It comprises multiple modules that cover a comprehensive range of analysis tasks, from raw sequencing data process to downstream various advanced functions. Dedicated conda environment YAML files are supplied. To install, simply download the pre-built Docker image and prepare the necessary species-specific data. Once configured, users can perform the desired analyses by entering the corresponding command on the command line.
+CDesk is an integrated omics analysis sand-box designed for processing data from various sequencing-based assays, including RNA-seq, scRNA-seq, ATAC-seq, CUT&Tag, ChIP-seq, and Hi-C. It comprises multiple modules that cover a comprehensive range of analysis tasks, from raw sequencing data process to downstream various advanced functions. Dedicated conda environment YAML files are supplied. To install, simply download the pre-built Docker image and prepare the necessary species-specific data. Once configured, users can perform the desired analyses by entering the corresponding command on the command line.
 
 <div align="center">
 
@@ -18,7 +18,7 @@ CDesk is an integrated multi-omics analysis sand-box designed for processing dat
 
 ### Download the Docker Image
 
-CDesk and its required tools, Conda environments, R packages, and Python packages are bundled in the Docker image. Download and load the image **【待填写：最新镜像下载链接】** to use CDesk.
+CDesk and its required tools, Conda environments, R packages, and Python packages are bundled in the Docker image. Download and load the image **https://zenodo.org/records/24703683/files/cdesk_v8.tar.gz?download=1** to use CDesk.
 
 ### Load and Start the Image
 
@@ -46,7 +46,7 @@ Keep the image's /CDesk directory intact; do not mount your working directory ov
 
 Install WSL 2 with a Linux distribution such as Ubuntu, and install Docker Desktop. In Docker Desktop, enable the WSL 2 engine and WSL integration for that distribution. Run the following commands in the **WSL terminal**.
 
-Load the downloaded image. 
+Load the downloaded image. (this step will take a few minutes)
 
 ~~~bash
 docker load -i "[path to the archive]"
@@ -74,7 +74,7 @@ docker start -ai [container name]
 Inside the container, run:
 
 ~~~bash
-/CDesk/CDesk/CDesk -h
+CDesk -h
 ~~~
 
 If the CDesk help is displayed, the installation is successful. The available modules include:
@@ -98,6 +98,10 @@ options:
   -h, --help            show this help message and exit
   --config CONFIG       The configuration files
 ~~~
+
+### Testing dataset
+
+We prepared a set of omic NGS data from Arabidopsis thaliana for quick testing:   **https://zenodo.org/records/24703683/files/CDesk_test_data_v8.tar.gz?download=1** .
 
 ### Prepare the Data and Write the Configuration File
 
@@ -181,7 +185,7 @@ You can create and edit customized config.json in the host working directory wit
 The host configuration file is available inside the container . CDesk uses its bundled config.json by default; select your external file explicitly with **--config before the module name**:
 
 ~~~bash
-/CDesk/CDesk/CDesk \
+CDesk \
   --config [path to customized config.json] \
   ATAC preprocess \
   --input [path to samples.csv] \
