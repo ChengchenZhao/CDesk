@@ -2,7 +2,7 @@
 
 # CDesk Multi-Omics Analysis Pipeline
 
-📚 **Documentation**: [**User Guide**](https://zsifu.github.io/CDesk.html)
+📚 **Documentation**: [**User Guide**](https://zhangzheting.github.io/CDesk.html )
 
 </div>
 
@@ -18,7 +18,7 @@ CDesk is an integrated omics analysis sand-box designed for processing data from
 
 ### Download the Docker Image
 
-CDesk and its required tools, Conda environments, R packages, and Python packages are bundled in the Docker image. Download and load the image **https://zenodo.org/records/24703683/files/cdesk_v8.tar.gz?download=1** to use CDesk.
+CDesk and its required tools, Conda environments, R packages, and Python packages are bundled in the Docker image. Download and load the image **https://zenodo.org/records/25476811/files/cdesk_v8.tar.gz?download=1** to use CDesk.
 
 ### Load and Start the Image
 
@@ -101,7 +101,7 @@ options:
 
 ### Testing dataset
 
-We prepared a set of omic NGS data from Arabidopsis thaliana for quick testing:   **https://zenodo.org/records/24703683/files/CDesk_test_data_v8.tar.gz?download=1** .
+We prepared a set of omic NGS data from Arabidopsis thaliana for quick testing:   **https://zenodo.org/records/25476811/files/CDesk_test_data_v8.tar.gz?download=1** .
 
 ### Prepare the Data and Write the Configuration File
 
@@ -193,3 +193,6 @@ CDesk \
   --species mm10
 ~~~
 
+#### CDdesk skills
+
+In addition to the command-line tools that rely on Linux scripts, we developed the CDesk Skill library, a collection of agent skills that enables LLM-based agents to execute CDesk analysis workflows robustly, independent of users' command-line knowledge: https://zenodo.org/records/25476811/files/cdesk_skills.zip?download=1
